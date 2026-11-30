@@ -181,3 +181,24 @@
 .landing-pitch .capability-description{display:block;color:inherit;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(12px,1.05vw,18px);line-height:1.35;text-transform:uppercase}
 .landing-pitch .capability-row:focus-visible{outline:2px solid #111;outline-offset:3px}
 @media(max-width:760px){.landing-pitch .capability-title{padding:0}.landing-pitch .capability-description{grid-column:2;font-size:12px;max-width:44ch}}
+
+/* Full-bleed public landing: backgrounds reach both viewport edges. */
+.landing.landing-pitch{--landing-gutter:clamp(16px,4vw,72px);width:100%;max-width:none;overflow-x:clip}
+.landing.landing-pitch .landing-nav,
+.landing.landing-pitch .landing-main,
+.landing.landing-pitch .landing-footer{box-sizing:border-box;width:100%;max-width:none;margin-inline:0}
+.landing.landing-pitch .landing-nav{padding-inline:var(--landing-gutter);border-radius:0}
+.landing.landing-pitch .landing-main{padding:0}
+.landing.landing-pitch .landing-main>section{box-sizing:border-box;width:100%;max-width:none;margin-inline:0;border-radius:0;padding-inline:var(--landing-gutter)}
+.landing.landing-pitch .landing-hero{margin-top:0}
+.landing.landing-pitch #fitur.capabilities{width:100%;max-width:none;margin-inline:0;padding-inline:var(--landing-gutter)}
+.landing.landing-pitch .landing-stack{padding-inline:var(--landing-gutter)}
+.landing.landing-pitch .landing-benefits,
+.landing.landing-pitch .landing-workflow,
+.landing.landing-pitch .landing-access,
+.landing.landing-pitch .landing-faq,
+.landing.landing-pitch .landing-flow{padding-inline:var(--landing-gutter)}
+.landing.landing-pitch .landing-flow{border-radius:0}
+.landing.landing-pitch .pitch-footer{width:100%;max-width:none;margin-inline:0;margin-bottom:0;padding-inline:var(--landing-gutter);border-radius:0}
+.landing.landing-pitch .pitch-footer .footer-wordmark{font-size:clamp(44px,15vw,280px)}
+@media(max-width:480px){.landing.landing-pitch .pitch-footer .footer-wordmark{font-size:clamp(36px,13vw,68px)}}
