@@ -241,3 +241,15 @@
 @keyframes pitch-scatter-assemble{0%{opacity:0;transform:translate(var(--scatter-x),var(--scatter-y)) rotate(var(--scatter-r)) scale(.82)}35%{opacity:1}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
 @media(max-width:480px){.landing.landing-pitch .pitch-footer .footer-wordmark{font-size:17vw}.pitch-pixel-edge{height:24px;top:-23px}.pitch-pixel-edge.pitch-pixel-end{bottom:-23px}.landing.landing-pitch #fitur.capabilities{margin-block:24px}}
 @media(prefers-reduced-motion:reduce){.landing-pitch .stack-track{animation:none;width:100%;justify-content:center}.landing-pitch .stack-group[aria-hidden=true]{display:none}.landing-pitch .stack-group{flex-wrap:wrap!important;justify-content:center}.landing-pitch .stack-group li{min-width:0;padding:8px}.landing-pitch .pitch-pixel-edge span,.landing-pitch .pitch-footer .footer-wordmark span{animation:none!important;transform:none!important;opacity:1!important}}
+
+/* More breathing room without restoring outer page margins. */
+.landing.landing-pitch .landing-hero{padding-bottom:clamp(48px,6vw,108px)}
+.landing.landing-pitch .landing-stack{padding-block:clamp(36px,4vw,72px)}
+.landing.landing-pitch .stack-heading{margin-bottom:clamp(24px,3vw,44px)}
+.landing.landing-pitch #fitur.capabilities{--pixel-depth:clamp(80px,12.5vw,240px);margin-block:calc(var(--pixel-depth) + clamp(48px,5vw,90px));padding-block:clamp(64px,7vw,120px)}
+.landing-pitch .pitch-pixel-edge.pixel-scroll{height:var(--pixel-depth);top:calc(1px - var(--pixel-depth));display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:end;overflow:hidden}
+.landing-pitch .pitch-pixel-edge.pixel-scroll.pitch-pixel-end{top:auto;bottom:calc(1px - var(--pixel-depth));align-items:start}
+.landing-pitch .pixel-scroll span{height:100%;width:100%;transform:scaleY(var(--pixel-scale,0));animation:none;transition:transform 120ms steps(2,end)}
+.landing-pitch .pixel-scroll.pitch-pixel-end span{transform-origin:top}
+@media(max-width:760px){.landing.landing-pitch #fitur.capabilities{--pixel-depth:12.5vw;margin-block:calc(var(--pixel-depth) + 40px)}}
+@media(prefers-reduced-motion:reduce){.landing-pitch .pixel-scroll span{transform:scaleY(0)!important;transition:none!important}}
