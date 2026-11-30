@@ -27,6 +27,10 @@ function Brand() {
 }
 
 
+function PixelEdge({end=false}:{end?:boolean}) {
+  return <div className={'pitch-pixel-edge'+(end?' pitch-pixel-end':'')} aria-hidden="true" data-reveal>{Array.from({length:48},(_,i)=><span key={i} style={{animationDelay:`${((i*17)%23)*24}ms`,height:`${20+((i*13)%5)*20}%`}}/>)}</div>
+}
+
 export default function Landing() {
   return <div className="landing landing-editorial landing-deck landing-pitch">
     <Reveal/>
@@ -54,8 +58,10 @@ export default function Landing() {
       </section>
       <TechnologyStrip/>
       <section id="fitur" className="landing-section capabilities">
+        <PixelEdge/>
         <div className="landing-section-head" data-reveal><span className="pitch-index">02 / THE SYSTEM</span><h2>Lebih sedikit admin.<br/>Lebih banyak ruang.</h2><p>Satukan operasional SDM tanpa kehilangan fokus pada manusia.</p></div>
         <CapabilitiesList items={modules.map(({title,description})=>({title,description}))}/>
+        <PixelEdge end/>
       </section>
       <section id="manfaat" className="landing-section landing-benefits">
         <div className="benefits-heading" data-reveal><span className="pitch-index">03 / THE DIFFERENCE</span><h2>Data bukan sekadar angka.</h2><p>Temukan informasi yang dibutuhkan sebelum menentukan tindak lanjut.</p></div>
@@ -102,16 +108,16 @@ export default function Landing() {
         <div className="landing-actions"><Link href="/login">Masuk</Link><Link className="landing-cta" href="/register">Daftar <ArrowUpRight size={17}/></Link></div>
       </section>
     </main>
-    <footer className="landing-footer pitch-footer" data-reveal>
-      <div className="pitch-footer-intro"><div><span className="pitch-index">05 / KEEP IN TOUCH</span><h2>Better systems.<br/>Better teams.</h2><p>Ruang kerja yang dirancang untuk manusia.</p></div><Link className="landing-cta" href="/register">Mulai <ArrowUpRight size={18}/></Link></div>
-      <div className="pitch-footer-grid">
+    <footer className="landing-footer pitch-footer">
+      <div className="pitch-footer-intro" data-reveal><div><span className="pitch-index">05 / KEEP IN TOUCH</span><h2>Better systems.<br/>Better teams.</h2><p>Ruang kerja yang dirancang untuk manusia.</p></div><Link className="landing-cta" href="/register">Mulai <ArrowUpRight size={18}/></Link></div>
+      <div className="pitch-footer-grid" data-reveal>
         <nav aria-label="Navigasi footer"><h3>01 / Explore</h3><a href="#atas">Beranda</a><a href="#fitur">Fitur</a><a href="#alur">Cara kerja</a><a href="#faq">FAQ</a></nav>
         <div><h3>02 / Socials</h3><span>Instagram — belum tersedia</span><span>Facebook — belum tersedia</span><span>LinkedIn — belum tersedia</span><a href="https://github.com/Darren0099/KarsaHQ">GitHub <ArrowUpRight size={13}/></a></div>
         <div><h3>03 / Built with</h3>{['Next.js','React','TypeScript','Neon','PostgreSQL','Better Auth','Vercel'].map(name=><span key={name}>{name}</span>)}</div>
         <div><h3>04 / Information</h3><Link href="/login">Masuk</Link><Link href="/register">Daftar</Link><a href="https://rafflidev.my.id">Developer portfolio <ArrowUpRight size={13}/></a></div>
       </div>
-      <div className="pitch-footer-label"><span>DESIGNED FOR HUMAN POTENTIAL</span><span>EST. 2026 / INDONESIA</span></div>
-      <a className="footer-wordmark" href="/" aria-label="KarsaHQ, kembali ke beranda">{'KarsaHQ'.split('').map((letter,index)=><span key={index} style={{animationDelay:`${index*65}ms`}}>{letter}</span>)}</a>
+      <div className="pitch-footer-label" data-reveal><span>DESIGNED FOR HUMAN POTENTIAL</span><span>EST. 2026 / INDONESIA</span></div>
+      <a className="footer-wordmark" data-reveal href="/" aria-label="KarsaHQ, kembali ke beranda">{'KarsaHQ'.split('').map((letter,index)=><span key={index} style={{animationDelay:`${index*85}ms`,translate:undefined}}>{letter}</span>)}</a>
       <div className="footer-meta"><span>© 2026 KarsaHQ</span><a href="#atas">Kembali ke atas ↑</a></div>
     </footer>
   </div>
