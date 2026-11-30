@@ -4,6 +4,7 @@ import Reveal from './reveal'
 import FeatureCard from './feature-card'
 import TechnologyStrip from './technology-strip'
 import LandingFaq from './landing-faq'
+import PixelEdge from './pixel-edge'
 import CapabilitiesList from './capabilities-list'
 import './landing-pitch.css'
 
@@ -27,9 +28,6 @@ function Brand() {
 }
 
 
-function PixelEdge({end=false}:{end?:boolean}) {
-  return <div className={'pitch-pixel-edge'+(end?' pitch-pixel-end':'')} aria-hidden="true" data-reveal>{Array.from({length:48},(_,i)=><span key={i} style={{animationDelay:`${((i*17)%23)*24}ms`,height:`${20+((i*13)%5)*20}%`}}/>)}</div>
-}
 
 export default function Landing() {
   return <div className="landing landing-editorial landing-deck landing-pitch">
