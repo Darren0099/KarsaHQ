@@ -97,3 +97,44 @@
   .landing-pitch .landing-flip-face{min-height:178px}
   .landing-pitch .deck-art svg{width:60px}
 }
+
+/* Noteform-inspired editorial rhythm, scoped to the public landing. */
+.landing-pitch{--pitch-paper:#f5f4f0;--pitch-dark:#181818;--pitch-orange:#f36b21}
+.landing-pitch .landing-nav,.landing-pitch .landing-main,.landing-pitch .landing-footer{width:min(1440px,calc(100% - clamp(40px,11vw,192px)))}
+.landing-pitch .landing-hero{margin-top:clamp(22px,4vw,56px);grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border:0;background:transparent;gap:clamp(18px,3vw,48px)}
+.landing-pitch .landing-copy{padding:clamp(28px,5vw,80px) 0}
+.landing-pitch .landing-copy h1{font-size:clamp(45px,7.4vw,112px);line-height:.94;letter-spacing:-.075em;overflow-wrap:normal}
+.landing-pitch .landing-copy h1 em{color:#ad3b13;font-style:normal}
+.pitch-index{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;letter-spacing:.08em;line-height:1.5;margin-bottom:20px;text-transform:uppercase}
+.landing-pitch .landing-section h2{font-size:clamp(36px,5.6vw,78px);line-height:.99;letter-spacing:-.065em}
+.landing-pitch .landing-section:not(#fitur){padding-top:clamp(64px,9vw,136px)}
+.landing-pitch #fitur{padding:clamp(24px,5vw,72px)}
+.landing-pitch .landing-section-head p{max-width:45ch}
+.landing-pitch .landing-feature-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.landing-pitch .pitch-cover{min-width:0;justify-content:space-between}
+.pitch-workflow-panel{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;background:#f5f4f0;color:#181818;padding:clamp(24px,5vw,64px);min-height:340px;border:1px solid var(--pitch-rule);z-index:1}
+.pitch-workflow-panel h3{font-size:clamp(28px,3.5vw,48px);letter-spacing:-.06em;line-height:1;margin:0}
+.pitch-workflow-panel p{margin:0;max-width:35ch}
+.landing-pitch .landing-workflow-visual::before{display:none}
+.landing-pitch .pitch-footer{display:block;box-sizing:border-box;padding:clamp(24px,4.5vw,68px);margin-top:clamp(40px,6vw,90px);color:#f5f4f0;background:#181818;overflow:hidden}
+.pitch-footer-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:clamp(28px,5vw,64px);border-bottom:1px solid #ffffff35}
+.pitch-footer-intro h2{font-size:clamp(40px,6.5vw,90px);letter-spacing:-.075em;line-height:.95;margin:0 0 18px;color:#f5f4f0}
+.pitch-footer-intro p{color:#c4c4c4;margin:0;font-size:15px}
+.landing-pitch .pitch-footer-intro .landing-cta{background:#f36b21;color:#181818;white-space:nowrap}
+.pitch-footer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:clamp(25px,4vw,55px) 0;border-bottom:1px solid #ffffff35}
+.pitch-footer-grid>div,.landing-pitch .pitch-footer-grid nav{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.pitch-footer-grid h3{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#aaa;margin:0 0 9px;font-weight:500}
+.pitch-footer-grid a,.pitch-footer-grid span{font-size:14px;line-height:1.5;color:#f5f4f0;text-decoration:none;overflow-wrap:anywhere}
+.pitch-footer-grid a{display:inline-flex;align-items:center;gap:5px}
+.pitch-footer-grid a:hover{color:#ffab7c}
+.pitch-footer-grid div:nth-child(2)>span{color:#aaa;font-size:12px}
+.pitch-footer-label{display:flex;justify-content:space-between;gap:12px;color:#aaa;font-family:ui-monospace,monospace;font-size:10px;padding-top:24px}
+.landing-pitch .pitch-footer .footer-wordmark{display:flex;justify-content:space-between;align-items:baseline;gap:0;font-size:clamp(44px,15vw,225px);line-height:.92;letter-spacing:-.09em;font-weight:800;width:100%;margin:24px 0;overflow:hidden;color:#f5f4f0;text-decoration:none}
+.landing-pitch .pitch-footer .footer-wordmark span{display:inline-block;color:inherit;transform:none}
+.landing-pitch .pitch-footer .footer-wordmark span:nth-last-child(-n+2){color:#f36b21}
+.landing-pitch.motion-ready .pitch-footer.revealed .footer-wordmark span{animation:pitch-letter-in .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes pitch-letter-in{from{transform:translateY(115%);opacity:0}to{transform:translateY(0);opacity:1}}
+.landing-pitch .pitch-footer .footer-meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff35;padding-top:18px;color:#aaa;font-size:12px}
+@media(max-width:900px){.landing-pitch .landing-hero{grid-template-columns:1fr}.landing-pitch .landing-copy h1{font-size:clamp(44px,10vw,90px)}.pitch-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pitch-footer-intro{flex-direction:column}.pitch-footer-label{font-size:9px}.landing-pitch .pitch-footer .footer-wordmark{font-size:clamp(36px,13vw,68px);letter-spacing:-.065em}.pitch-footer-grid{gap:24px 12px}}
+@media(prefers-reduced-motion:reduce){.landing-pitch *, .landing-pitch *::before,.landing-pitch *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.landing-pitch .pitch-footer .footer-wordmark span{transform:none!important;opacity:1!important}}
