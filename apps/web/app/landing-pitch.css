@@ -202,3 +202,42 @@
 .landing.landing-pitch .pitch-footer{width:100%;max-width:none;margin-inline:0;margin-bottom:0;padding-inline:var(--landing-gutter);border-radius:0}
 .landing.landing-pitch .pitch-footer .footer-wordmark{font-size:clamp(44px,15vw,280px)}
 @media(max-width:480px){.landing.landing-pitch .pitch-footer .footer-wordmark{font-size:clamp(36px,13vw,68px)}}
+
+/* Pixel edges: square blocks emerge at both orange section boundaries. */
+.landing.landing-pitch #fitur.capabilities{overflow:visible;margin-block:48px;padding-block:clamp(48px,5vw,88px)}
+.pitch-pixel-edge{position:absolute;left:0;right:0;top:-47px;height:48px;display:flex;align-items:flex-end;pointer-events:none;z-index:2}
+.pitch-pixel-edge.pitch-pixel-end{top:auto;bottom:-47px;align-items:flex-start}
+.pitch-pixel-edge span{display:block;flex:1 1 0;background:#f96320;transform-origin:bottom}
+.pitch-pixel-end span{transform-origin:top}
+.landing-pitch.motion-ready .pitch-pixel-edge[data-reveal]{opacity:1;translate:none}
+.landing-pitch.motion-ready .pitch-pixel-edge:not(.revealed) span{transform:scaleY(0)}
+.landing-pitch.motion-ready .pitch-pixel-edge.revealed span{animation:pitch-pixel-grow .48s steps(5,end) both}
+@keyframes pitch-pixel-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* Six identical groups guarantee an unbroken cycle on wide screens. */
+.landing.landing-pitch .landing-stack{padding-inline:0}
+.landing-pitch .stack-window{mask-image:none}
+.landing-pitch .stack-track{width:max-content;animation:pitch-stack-loop 24s linear infinite;will-change:transform}
+.landing-pitch .stack-window:hover .stack-track{animation-play-state:running}
+.landing-pitch .stack-group{flex:none}
+.landing-pitch .stack-group li{min-width:clamp(150px,13vw,240px)}
+@keyframes pitch-stack-loop{to{transform:translateX(calc(-100% / 6))}}
+/* Footer elements reveal independently as they enter the viewport. */
+.landing-pitch.motion-ready .pitch-footer-intro.revealed,
+.landing-pitch.motion-ready .pitch-footer-grid.revealed,
+.landing-pitch.motion-ready .pitch-footer-label.revealed{animation:pitch-footer-up .85s cubic-bezier(.22,1,.36,1) both}
+@keyframes pitch-footer-up{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.landing.landing-pitch .pitch-footer .footer-wordmark{justify-content:center;gap:0;letter-spacing:-.075em;font-size:clamp(44px,20vw,340px);overflow:visible;white-space:nowrap;padding-block:.15em;margin-block:12px}
+.landing.landing-pitch .pitch-footer .footer-wordmark span{flex:0 0 auto;display:inline-block;line-height:.95;--scatter-x:0px;--scatter-y:80px;--scatter-r:0deg}
+.pitch-footer .footer-wordmark span:nth-child(1){--scatter-x:-80px;--scatter-y:65px;--scatter-r:-22deg}
+.pitch-footer .footer-wordmark span:nth-child(2){--scatter-x:20px;--scatter-y:-95px;--scatter-r:18deg}
+.pitch-footer .footer-wordmark span:nth-child(3){--scatter-x:-35px;--scatter-y:90px;--scatter-r:27deg}
+.pitch-footer .footer-wordmark span:nth-child(4){--scatter-x:50px;--scatter-y:-70px;--scatter-r:-30deg}
+.pitch-footer .footer-wordmark span:nth-child(5){--scatter-x:-20px;--scatter-y:105px;--scatter-r:16deg}
+.pitch-footer .footer-wordmark span:nth-child(6){--scatter-x:65px;--scatter-y:-85px;--scatter-r:25deg}
+.pitch-footer .footer-wordmark span:nth-child(7){--scatter-x:85px;--scatter-y:70px;--scatter-r:-23deg}
+.landing-pitch.motion-ready .pitch-footer .footer-wordmark[data-reveal]{opacity:1;translate:none}
+.landing-pitch.motion-ready .pitch-footer .footer-wordmark:not(.revealed) span{opacity:0;transform:translate(var(--scatter-x),var(--scatter-y)) rotate(var(--scatter-r))}
+.landing-pitch.motion-ready .pitch-footer .footer-wordmark.revealed span{animation:pitch-scatter-assemble 1.15s cubic-bezier(.2,.85,.25,1) both}
+@keyframes pitch-scatter-assemble{0%{opacity:0;transform:translate(var(--scatter-x),var(--scatter-y)) rotate(var(--scatter-r)) scale(.82)}35%{opacity:1}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+@media(max-width:480px){.landing.landing-pitch .pitch-footer .footer-wordmark{font-size:17vw}.pitch-pixel-edge{height:24px;top:-23px}.pitch-pixel-edge.pitch-pixel-end{bottom:-23px}.landing.landing-pitch #fitur.capabilities{margin-block:24px}}
+@media(prefers-reduced-motion:reduce){.landing-pitch .stack-track{animation:none;width:100%;justify-content:center}.landing-pitch .stack-group[aria-hidden=true]{display:none}.landing-pitch .stack-group{flex-wrap:wrap!important;justify-content:center}.landing-pitch .stack-group li{min-width:0;padding:8px}.landing-pitch .pitch-pixel-edge span,.landing-pitch .pitch-footer .footer-wordmark span{animation:none!important;transform:none!important;opacity:1!important}}
