@@ -4,6 +4,7 @@ import Reveal from './reveal'
 import FeatureCard from './feature-card'
 import TechnologyStrip from './technology-strip'
 import LandingFaq from './landing-faq'
+import './landing-pitch.css'
 
 const modules=[
   {icon:UsersRound,title:'Direktori karyawan',description:'Temukan profil, riwayat jabatan, kontrak, dan dokumen di tempat yang sama.'},
@@ -28,7 +29,7 @@ function Brand() {
 const phoneScreenshot: string | null = null
 
 export default function Landing() {
-  return <div className="landing landing-editorial landing-deck">
+  return <div className="landing landing-editorial landing-deck landing-pitch">
     <Reveal/>
     <header id="atas" className="landing-nav">
       <Brand/>
@@ -37,18 +38,24 @@ export default function Landing() {
     </header>
     <main className="landing-main">
       <section className="landing-hero">
-        <div className="landing-decoration float-a" aria-hidden="true"><FolderOpen size={23}/><b>Kontrak karyawan</b><span>Dokumen tersimpan</span></div>
-        <div className="landing-decoration float-b" aria-hidden="true"><MapPin size={23}/><b>Absensi masuk</b><span>Dalam area kerja</span></div>
-        <div className="landing-decoration float-c" aria-hidden="true"><Banknote size={24}/><b>Slip gaji</b><span>Siap diakses</span></div>
         <div className="landing-copy">
-          <h1>Kelola orang.<br/><em>Pahami datanya.</em></h1>
-          <p>KarsaHQ menyatukan data karyawan, kehadiran, dan penggajian agar HR bisa bekerja dari satu tempat.</p>
+          <h1>Kerja HR.<br/><em>Satu sistem.</em></h1>
+          <p>Kelola data tim, catat kehadiran, dan terbitkan slip gaji dari satu tempat.</p>
           <div className="landing-actions"><Link className="landing-cta" href="/login">Masuk ke KarsaHQ <ArrowUpRight size={17}/></Link><a href="#fitur">Jelajahi fitur <ArrowDown size={15}/></a></div>
+        </div>
+        <div className="pitch-cover" aria-label="Alur dari profil hingga slip gaji">
+          <div className="pitch-cover-title"><span>KarsaHQ</span><Banknote size={24} strokeWidth={1.5}/></div>
+          <ol>
+            <li><FolderOpen size={19}/> Profil karyawan</li>
+            <li><MapPin size={19}/> Kehadiran GPS</li>
+            <li><ClipboardCheck size={19}/> Persetujuan HR</li>
+            <li><Banknote size={19}/> Slip gaji <ArrowUpRight size={16}/></li>
+          </ol>
         </div>
       </section>
       <TechnologyStrip/>
       <section id="fitur" className="landing-section">
-        <div className="landing-section-head" data-reveal><h2>Fitur untuk setiap hari kerja.</h2><p>Dari pendataan karyawan sampai penerbitan slip bulanan.</p></div>
+        <div className="landing-section-head" data-reveal><h2>Satu sistem untuk operasional HR.</h2><p>Dari pendataan karyawan sampai penerbitan slip bulanan.</p></div>
         <div className="landing-feature-grid">{modules.map(({icon:Icon,title,description})=><FeatureCard key={title} title={title} description={description} icon={<Icon size={24}/>}/>)}</div>
       </section>
       <section id="manfaat" className="landing-section landing-benefits">
@@ -96,7 +103,7 @@ export default function Landing() {
         <LandingFaq questions={questions}/>
       </section>
       <section className="landing-section landing-flow" data-reveal>
-        <div><h2>Kerja HR lebih ringan.<br/><em>Tim tahu langkah berikutnya.</em></h2><p>Masuk dengan akunmu atau daftar dengan undangan dari HR.</p></div>
+        <div><h2>Siap merapikan<br/><em>alur kerja tim?</em></h2><p>Masuk dengan akunmu atau daftar dengan undangan dari HR.</p></div>
         <div className="landing-actions"><Link href="/login">Masuk</Link><Link className="landing-cta" href="/register">Daftar <ArrowUpRight size={17}/></Link></div>
       </section>
     </main>
