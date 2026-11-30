@@ -154,3 +154,23 @@
 @media(max-width:900px){.landing-pitch #fitur.capabilities{grid-template-columns:1fr}.landing-pitch .capabilities .landing-section-head{position:static}}
 @media(max-width:480px){.capability-row{grid-template-columns:32px minmax(0,1fr) 22px;gap:10px}.capability-icon{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.capability-row,.capability-copy h3,.capability-icon{transition:none!important;transform:none!important}}
+
+/* Full-bleed capabilities, inspired by the supplied reference. */
+.landing-pitch #fitur.capabilities{display:block;box-sizing:border-box;width:100vw;max-width:none;margin-inline:calc(50% - 50vw);padding:clamp(48px,5vw,88px) clamp(20px,4vw,72px);background:#f96320;color:#111;position:relative;isolation:isolate;overflow:hidden}
+.landing-pitch .capabilities .landing-section-head{position:static;display:block;margin:0 0 clamp(28px,4vw,60px);max-width:100%;color:#111}
+.landing-pitch .capabilities .landing-section-head h2{color:#111;font-size:clamp(36px,5vw,76px)}
+.landing-pitch .capabilities .landing-section-head p{color:#181818;max-width:48ch}
+.landing-pitch .capabilities-list{border-top:1px solid #111;width:100%}
+.landing-pitch .capability-row{position:relative;display:grid;grid-template-columns:minmax(0,25fr) minmax(0,50fr) minmax(0,25fr);gap:0;align-items:start;padding:clamp(24px,2vw,36px) 0;min-height:0;border-bottom:1px solid #111;color:#111;isolation:isolate;cursor:pointer;transition:color .3s ease;outline-offset:-4px}
+.landing-pitch .capability-row::before{content:"";position:absolute;inset:0;background:#080808;transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.22,1,.36,1);z-index:-1;pointer-events:none}
+.landing-pitch .capability-row[data-active=true]::before,.landing-pitch .capability-row:focus-visible::before{transform:scaleY(1)}
+.landing-pitch .capability-number{font-size:clamp(13px,1.15vw,19px);color:inherit;padding-top:3px}
+.landing-pitch .capability-copy{display:contents}
+.landing-pitch .capability-copy h3{color:inherit;font-size:clamp(27px,3vw,54px);font-weight:500;line-height:1.05;letter-spacing:-.055em;margin:0;padding-right:24px;transform:none}
+.landing-pitch .capability-copy p{color:inherit;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(12px,1.05vw,18px);line-height:1.35;text-transform:uppercase;margin:0;max-width:none}
+.landing-pitch .capability-icon{display:none}
+.landing-pitch .capability-row[data-active=true],.landing-pitch .capability-row:focus-visible{color:#ff6923}
+.landing-pitch .capability-row[data-active=true] h3,.landing-pitch .capability-row:focus-visible h3{color:inherit;transform:none}
+@media(hover:hover){.landing-pitch .capability-row:hover::before{transform:scaleY(1)}.landing-pitch .capability-row:hover{color:#ff6923}.landing-pitch .capability-row:hover h3{color:inherit;transform:none}}
+@media(max-width:760px){.landing-pitch .capability-row{grid-template-columns:44px minmax(0,1fr);column-gap:12px;row-gap:12px;padding:24px 0}.landing-pitch .capability-copy h3{padding:0}.landing-pitch .capability-copy p{grid-column:2;font-size:12px;max-width:44ch}}
+@media(prefers-reduced-motion:reduce){.landing-pitch .capability-row::before{transition:none!important}}
