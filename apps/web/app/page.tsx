@@ -4,6 +4,7 @@ import Reveal from './reveal'
 import FeatureCard from './feature-card'
 import TechnologyStrip from './technology-strip'
 import LandingFaq from './landing-faq'
+import CapabilitiesList from './capabilities-list'
 import './landing-pitch.css'
 
 const modules=[
@@ -54,7 +55,7 @@ export default function Landing() {
       <TechnologyStrip/>
       <section id="fitur" className="landing-section capabilities">
         <div className="landing-section-head" data-reveal><span className="pitch-index">02 / THE SYSTEM</span><h2>Lebih sedikit admin.<br/>Lebih banyak ruang.</h2><p>Satukan operasional SDM tanpa kehilangan fokus pada manusia.</p></div>
-        <ol className="capabilities-list">{modules.map(({icon:Icon,title,description},index)=><li className="capability-row" key={title} data-reveal><span className="capability-number">[{String(index+1).padStart(2,"0")}]</span><div className="capability-copy"><h3>{title}</h3><p>{description}</p></div><Icon className="capability-icon" size={26} strokeWidth={1.5} aria-hidden="true"/></li>)}</ol>
+        <CapabilitiesList items={modules.map(({title,description})=>({title,description}))}/>
       </section>
       <section id="manfaat" className="landing-section landing-benefits">
         <div className="benefits-heading" data-reveal><span className="pitch-index">03 / THE DIFFERENCE</span><h2>Data bukan sekadar angka.</h2><p>Temukan informasi yang dibutuhkan sebelum menentukan tindak lanjut.</p></div>
