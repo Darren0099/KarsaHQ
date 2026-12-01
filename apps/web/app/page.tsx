@@ -61,29 +61,31 @@ export default function Landing() {
         <CapabilitiesList items={modules.map(({title,description})=>({title,description}))}/>
         <PixelEdge end/>
       </section>
-      <section id="manfaat" className="landing-section landing-benefits">
-        <div className="benefits-heading" data-reveal><span className="pitch-index">03 / THE DIFFERENCE</span><h2>Data bukan sekadar angka.</h2><p>Temukan informasi yang dibutuhkan sebelum menentukan tindak lanjut.</p></div>
-        <div className="benefits-grid">{[
-          {Icon:FolderOpen,title:'Satu profil per karyawan',label:'Riwayat kerja dan kontrak',text:'Temukan dokumen dan riwayat kerja dari profil yang sama.'},
-          {Icon:CalendarDays,title:'Prioritas kontrak terlihat',label:'Kontrak berakhir',text:'Pantau tanggal akhir kontrak dan tentukan yang perlu ditinjau.'},
-          {Icon:ScanLine,title:'Perubahan bisa ditelusuri',label:'Aktivitas HR',text:'Lihat siapa yang mengubah data dan kapan perubahan terjadi.'}
-        ].map(({Icon,title,label,text})=><article className="benefits-card" key={title} data-reveal>
-          <div className="benefits-art" aria-hidden="true"><Icon size={58} strokeWidth={1.35}/><span>{label}</span></div>
-          <div className="benefits-caption"><h3>{title}</h3><p>{text}</p></div>
-        </article>)}</div>
-      </section>
-      <section id="alur" className="landing-section landing-split landing-workflow">
-        <div data-reveal>
-          <span className="pitch-index">04 / HOW IT WORKS</span><h2>Satu hari. Banyak keputusan.</h2><p>Ikuti bagaimana informasi harian membantu HR menentukan langkah berikutnya.</p>
-          <ol className="landing-steps">{[
-            ['Siapkan profil','Lengkapi nama, jabatan, tanggal mulai, dan kontrak.'],
-            ['Catat dan tinjau','Kehadiran tercatat lewat absensi GPS. HR meninjau pengajuan lembur.'],
-            ['Tinjau dan putuskan','Gunakan data dan status pengajuan untuk menentukan tindak lanjut.']
-          ].map(([title,copy],index)=><li key={title} data-reveal><span>{index+1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
-        </div>
-        <div id="dashboard-preview" className="landing-workflow-visual" data-reveal>
-          <div className="pitch-workflow-panel"><span className="pitch-index">KARSAHQ / PRODUCT ACCESS</span><ChartNoAxesCombined size={72} strokeWidth={1}/><h3>Ruang kerja yang terhubung.</h3><p>Masuk untuk melihat antarmuka KarsaHQ secara langsung.</p></div>
-          <Link className="landing-cta" href="/dashboard">Buka dashboard <ArrowUpRight size={16}/></Link>
+      <section className="cappen-story" aria-label="Manfaat dan cara kerja KarsaHQ">
+        <div className="cappen-stage">
+          <div id="manfaat" className="cappen-intro">
+            <span className="pitch-index">03 / THE DIFFERENCE</span>
+            <h2>Data bukan<br/>sekadar angka.</h2>
+            <p>Temukan informasi yang dibutuhkan sebelum menentukan tindak lanjut.</p>
+          </div>
+          <div className="cappen-gallery">
+            {[
+              {Icon:FolderOpen,title:'Satu profil per karyawan',label:'Riwayat kerja dan kontrak',text:'Temukan dokumen dan riwayat kerja dari profil yang sama.'},
+              {Icon:CalendarDays,title:'Prioritas kontrak terlihat',label:'Kontrak berakhir',text:'Pantau tanggal akhir kontrak dan tentukan yang perlu ditinjau.'},
+              {Icon:ScanLine,title:'Perubahan bisa ditelusuri',label:'Aktivitas HR',text:'Lihat siapa yang mengubah data dan kapan perubahan terjadi.'}
+            ].map(({Icon,title,label,text},index)=><article className={'cappen-tile tile-'+index} key={title}>
+              <div className="cappen-art"><span>0{index+1} / {label}</span><Icon size={72} strokeWidth={1.1}/><h3>{title}</h3></div><p>{text}</p>
+            </article>)}
+          </div>
+          <div id="alur" className="cappen-workflow">
+            <div><span className="pitch-index">04 / HOW IT WORKS</span><h2>Satu hari.<br/>Banyak keputusan.</h2><p>Ikuti bagaimana informasi harian membantu HR menentukan langkah berikutnya.</p></div>
+            <ol>{[
+              ['Siapkan profil','Lengkapi nama, jabatan, tanggal mulai, dan kontrak.'],
+              ['Catat dan tinjau','Kehadiran tercatat lewat absensi GPS. HR meninjau pengajuan lembur.'],
+              ['Tinjau dan putuskan','Gunakan data dan status pengajuan untuk menentukan tindak lanjut.']
+            ].map(([title,copy],i)=><li key={title}><span>[0{i+1}]</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
+            <Link id="dashboard-preview" className="landing-cta" href="/dashboard">Buka dashboard <ArrowUpRight size={16}/></Link>
+          </div>
         </div>
       </section>
       <section id="akses" className="landing-section landing-access">
