@@ -17,9 +17,7 @@ export default function Reveal() {
     })
     const observer=new IntersectionObserver(entries=>{
       for(const entry of entries){
-        if(!entry.isIntersecting)continue
-        entry.target.classList.add('revealed')
-        observer.unobserve(entry.target)
+        entry.target.classList.toggle('revealed',entry.isIntersecting)
       }
     },{threshold:0.01,rootMargin:'0px 0px -12px 0px'})
     nodes.forEach(node=>observer.observe(node))
@@ -27,12 +25,12 @@ export default function Reveal() {
     const reduce=()=>{if(media.matches){root.classList.remove('motion-ready');observer.disconnect()}}
     media.addEventListener('change',reduce)
     let frame=0
-    const story=root.querySelector<HTMLElement>('.landing-benefits')
+    const story=root.querySelector<HTMLElement>('.cappen-story')
     const update=()=>{
       frame=0
       if(!story||media.matches)return
       const r=story.getBoundingClientRect()
-      const p=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight+r.height)))
+      const p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-window.innerHeight)))
       story.style.setProperty('--story-progress',String(p))
     }
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)}
