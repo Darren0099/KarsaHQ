@@ -38,14 +38,14 @@ export default function Landing() {
       <div className="landing-actions"><Link href="/login">Masuk</Link><Link className="landing-cta" href="/register">Daftar <ArrowUpRight size={16}/></Link></div>
     </header>
     <main className="landing-main">
-      <section className="landing-hero">
+      <section className="landing-hero hero-modern">
         <div className="landing-copy">
-          <span className="pitch-index">01 / PEOPLE OPERATIONS — EST. 2026</span><h1>Lebih manusia.<br/><em>Lebih terarah.</em></h1>
+          <span className="pitch-index">01 / PEOPLE OPERATIONS — EST. 2026</span><h1><span className="hero-line">Lebih manusia.</span><span className="hero-line"><em>Lebih terarah.</em></span></h1>
           <p>Satu ruang kerja untuk data karyawan, kehadiran, pengajuan, dan keputusan HR yang lebih terarah.</p>
           <div className="landing-actions"><Link className="landing-cta" href="/login">Masuk ke KarsaHQ <ArrowUpRight size={17}/></Link><a href="#fitur">Jelajahi fitur <ArrowDown size={15}/></a></div>
         </div>
         <div className="pitch-cover" aria-label="Alur operasional HR">
-          <div className="pitch-cover-title"><span>KarsaHQ</span><ArrowUpRight size={24} strokeWidth={1.5}/></div>
+          <div className="pitch-cover-title"><span>THE PEOPLE SYSTEM / 01</span><ArrowUpRight size={24} strokeWidth={1.5}/></div><div className="hero-cover-display" aria-hidden="true">HR<span>↗</span><small>PEOPLE. PROCESS. PROGRESS.</small></div>
           <ol>
             <li><FolderOpen size={19}/> Profil karyawan</li>
             <li><MapPin size={19}/> Kehadiran GPS</li>
@@ -77,7 +77,7 @@ export default function Landing() {
               <div className="cappen-art"><span>0{index+1} / {label}</span><Icon size={72} strokeWidth={1.1}/><h3>{title}</h3></div><p>{text}</p>
             </article>)}
           </div>
-          <div id="alur" className="cappen-workflow">
+          <div id="alur" className="cappen-workflow"><span className="workflow-corner" aria-hidden="true">✳</span>
             <div><span className="pitch-index">04 / HOW IT WORKS</span><h2>Satu hari.<br/>Banyak keputusan.</h2><p>Ikuti bagaimana informasi harian membantu HR menentukan langkah berikutnya.</p></div>
             <ol>{[
               ['Siapkan profil','Lengkapi nama, jabatan, tanggal mulai, dan kontrak.'],
