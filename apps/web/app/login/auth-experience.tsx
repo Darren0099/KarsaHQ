@@ -2,16 +2,18 @@
 
 import {createAuthClient} from 'better-auth/react'
 import {twoFactorClient} from 'better-auth/client/plugins'
-import {ArrowRight, KeyRound, ShieldCheck} from 'lucide-react'
+import {ArrowRight, Eye, EyeOff, KeyRound, ShieldCheck} from 'lucide-react'
 import QRCode from 'qrcode'
 import {useEffect, useState} from 'react'
-import type {FormEvent} from 'react'
+import type {FormEvent, PointerEvent} from 'react'
+import './auth-redesign.css'
 
 const auth = createAuthClient({plugins:[twoFactorClient()]})
 type Step = 'login'|'otp'|'enroll'|'setup'|'invite'
 
 export default function AuthExperience({initial='login'}:{initial?:'login'|'invite'}) {
   const [step,setStep] = useState<Step>(initial)
+  const [showPassword,setShowPassword]=useState(false)
   const [inviteToken,setInviteToken] = useState('')
   const [qr,setQr] = useState('')
   const [uri,setUri] = useState('')
@@ -46,6 +48,7 @@ export default function AuthExperience({initial='login'}:{initial?:'login'|'invi
   function switchMode(next:'login'|'invite', replace=false) {
     setError('')
     setInfo('')
+    setShowPassword(false)
     if (next==='login') setInviteToken('')
     setStep(next)
     const path=next==='invite'?'/register':'/login'
@@ -109,11 +112,15 @@ export default function AuthExperience({initial='login'}:{initial?:'login'|'invi
   }
   const title = step==='invite'?'Aktifkan akun staf':step==='setup'?'Buat workspace':step==='enroll'?'Aktifkan 2FA':step==='otp'?'Verifikasi akses':'Masuk ke KarsaHQ'
   const registering = step==='invite' || step==='setup'
-  return <main className={registering?'login-shell is-register':'login-shell'}>
-    <section className="login-aside"><div className="brand"><span className="mark"><i/><i/><i/></span>Karsa<span>HQ</span></div><div className="morph" aria-hidden="true"><i/><i/><i/><span><ShieldCheck size={52} strokeWidth={1.35}/></span></div><div><h2>Ruang kerja HR</h2><p>Kelola karyawan, kehadiran, dan pengajuan dalam satu workspace.</p></div></section>
+  return <div className="auth-page"><main className={registering?'login-shell auth-playful is-register':'login-shell auth-playful'}>
+    <section className="login-aside">
+      <a className="brand auth-brand" href="/"><span className="mark"><i/><i/><i/></span>Karsa<span>HQ</span></a>
+      <CharacterStage registering={registering}/>
+      <div className="auth-aside-copy"><span>PEOPLE / PROCESS / PROGRESS</span><h2>{registering?'Tim yang lebih terhubung.':'Kerja lebih manusiawi.'}</h2><p>{registering?'Mulai perjalanan bersama timmu.':'Satu ruang kerja untuk semua orang.'}</p></div>
+    </section>
     <section className="login-content"><div className="login-box" key={step}>
-      <span className="metric-icon">{step==='login'?<KeyRound size={19}/>:<ShieldCheck size={19}/>}</span>
-      <h1>{title}</h1>
+      <span className="auth-form-emblem">{step==='login'?<KeyRound size={24}/>:<ShieldCheck size={24}/>}</span>
+      <h1>{title}</h1>{step==='login' && <p className="auth-description">Selamat datang kembali. Silakan masuk ke workspace Anda.</p>}
       {step==='invite' && <p>Buat akun staf dengan undangan dari admin HR.</p>}
       {step==='otp' && <p>{recovery?'Masukkan salah satu kode pemulihan.':'Masukkan kode dari aplikasi autentikator.'}</p>}
       {step==='enroll' && <p>{qr?'Pindai QR dengan aplikasi autentikator, lalu simpan kode pemulihan di tempat aman.':'Konfirmasi kata sandi untuk membuat QR autentikator.'}</p>}
@@ -123,15 +130,27 @@ export default function AuthExperience({initial='login'}:{initial?:'login'|'invi
         {step==='invite' && !inviteToken && <label>Tautan atau kode undangan<input className="field" name="invitation" required maxLength={500} autoComplete="off"/></label>}
         {step==='setup' && <><label>Kunci pengaturan<input className="field" type="password" name="token" required autoComplete="off"/></label><label>Nama perusahaan<input className="field" name="company" required maxLength={100}/></label><label>Nama admin<input className="field" name="name" required maxLength={100}/></label></>}
         {(step==='login'||step==='setup'||step==='invite') && <label>Email<input className="field" type="email" name="email" required autoComplete="username"/></label>}
-        {(step==='login'||step==='setup'||step==='invite'||(step==='enroll'&&!qr)) && <label>Kata sandi<input className="field" type="password" name="password" required minLength={step==='setup'||step==='invite'?12:undefined} autoComplete={step==='setup'||step==='invite'?'new-password':'current-password'}/></label>}
+        {(step==='login'||step==='setup'||step==='invite'||(step==='enroll'&&!qr)) && <label>Kata sandi<span className="auth-password"><input className="field" type={showPassword?'text':'password'} name="password" required minLength={step==='setup'||step==='invite'?12:undefined} autoComplete={step==='setup'||step==='invite'?'new-password':'current-password'}/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Sembunyikan kata sandi':'Tampilkan kata sandi'}>{showPassword?<EyeOff size={19}/>:<Eye size={19}/>}</button></span></label>}
         {(step==='otp'||(step==='enroll'&&qr)) && <label>{recovery?'Kode pemulihan':'Kode verifikasi'}<input key={String(recovery)} className="field" name="code" inputMode={recovery?'text':'numeric'} pattern={recovery?undefined:'[0-9]{6}'} maxLength={recovery?32:6} required autoComplete="one-time-code"/></label>}
         {error && <p className="login-feedback" role="alert">{error}</p>}
         <button className="primary" disabled={busy}>{busy?'Memproses…':step==='login'?'Masuk':step==='setup'?'Buat workspace':step==='invite'?'Aktifkan akun':step==='enroll'&&!qr?'Buat QR':'Verifikasi'}<ArrowRight size={16}/></button>
       </form>
+      {step==='login' && <div className="auth-social"><div className="auth-divider"><span>atau</span></div><button type="button" className="auth-google" disabled aria-describedby="google-note"><svg viewBox="0 0 48 48" width="21" height="21" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.5l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.9a12 12 0 0 1 0-7.8v-5.3H5.8a20 20 0 0 0 0 18.4z"/><path fill="#EA4335" d="M24 11.7c3 0 5.7 1 7.8 3l5.8-5.8A19.3 19.3 0 0 0 24 4 20 20 0 0 0 5.8 14.8l6.8 5.3C14.2 15.3 18.7 11.7 24 11.7z"/></svg>Masuk dengan Google</button><small id="google-note">Google login belum diaktifkan.</small></div>}
       {step==='otp' && <button className="text-button" onClick={()=>{setRecovery(!recovery);setError('')}}>{recovery?'Pakai aplikasi autentikator':'Pakai kode pemulihan'}</button>}
       {step==='login' && <div className="auth-switch">Belum punya akun? <button className="text-button" disabled={busy} onClick={()=>switchMode('invite')}>Daftar dengan undangan</button></div>}
       {registering && <div className="auth-switch">Sudah punya akun? <button className="text-button" disabled={busy} onClick={()=>switchMode('login')}>Masuk</button></div>}
       {(step==='otp'||step==='enroll') && <button className="text-button" disabled={busy} onClick={async()=>{await auth.signOut();window.location.assign('/login')}}>Kembali ke masuk</button>}
     </div></section>
-  </main>
+  </main></div>
+}
+
+function CharacterStage({registering}:{registering:boolean}){
+  function track(event:PointerEvent<HTMLDivElement>){
+    const bounds=event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--look-x',String(Math.max(-1,Math.min(1,(event.clientX-bounds.left)/bounds.width*2-1))))
+    event.currentTarget.style.setProperty('--look-y',String(Math.max(-1,Math.min(1,(event.clientY-bounds.top)/bounds.height*2-1))))
+  }
+  return <div className={'character-stage'+(registering?' stage-register':'')} aria-hidden="true" onPointerMove={track} onPointerLeave={e=>{e.currentTarget.style.setProperty('--look-x','0');e.currentTarget.style.setProperty('--look-y','0')}}>
+    {['violet','ink','yellow','orange'].map((name,i)=><div className={'character character-'+name} key={name} style={{animationDelay:i*120+'ms'}}><div className="character-body"><div className="character-face"><span className="character-eye"><i/></span><span className="character-eye"><i/></span><span className="character-mouth"/></div></div></div>)}
+  </div>
 }
