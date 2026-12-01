@@ -12,13 +12,15 @@ export default function PixelEdge({end=false}:{end?:boolean}) {
     const order=[3,0,6,2,7,4,1,5]
     const draw=()=>{
       frame=0
-      const y=el.getBoundingClientRect().top
+      const rect=el.getBoundingClientRect()
       const vh=window.innerHeight
-      const p=media.matches?0:clamp(end?(y-vh*.18)/(vh*.55):(vh*.80-y)/(vh*.55))
+      const center=rect.top+rect.height/2
+      const progress=clamp((vh-center)/(vh*.72))
+      // Grow on arrival, then retract as the boundary passes the viewport.
+      const envelope=Math.sin(Math.PI*progress)
       Array.from(el.children).forEach((child,i)=>{
-        const phase=clamp(p*1.55-order[i]*.075)
-        const stepped=Math.round(phase*5)/5
-        ;(child as HTMLElement).style.setProperty('--pixel-scale',String(stepped))
+        const amount=media.matches?0:clamp(envelope*1.65-order[i]*.085)
+        ;(child as HTMLElement).style.setProperty('--pixel-scale',String(Math.round(amount*8)/8))
       })
     }
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(draw)}
