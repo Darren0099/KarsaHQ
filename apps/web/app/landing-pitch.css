@@ -253,3 +253,40 @@
 .landing-pitch .pixel-scroll.pitch-pixel-end span{transform-origin:top}
 @media(max-width:760px){.landing.landing-pitch #fitur.capabilities{--pixel-depth:12.5vw;margin-block:calc(var(--pixel-depth) + 40px)}}
 @media(prefers-reduced-motion:reduce){.landing-pitch .pixel-scroll span{transform:scaleY(0)!important;transition:none!important}}
+
+/* Explicit grid row prevents percentage-height collapse in pixel children. */
+.landing.landing-pitch #fitur.capabilities{overflow:visible}
+.landing-pitch .pitch-pixel-edge.pixel-scroll{grid-template-rows:minmax(0,1fr);align-items:stretch;overflow:visible;z-index:5}
+.landing-pitch .pitch-pixel-edge.pixel-scroll span{display:block;align-self:stretch;min-height:0;height:auto;background:#f96320;transform:scaleY(var(--pixel-scale,0));transition:transform 90ms linear}
+.landing-pitch .pitch-pixel-edge.pixel-scroll:not(.pitch-pixel-end) span{transform-origin:bottom center}
+.landing-pitch .pitch-pixel-edge.pixel-scroll.pitch-pixel-end span{transform-origin:top center}
+/* All public sections share a reveal vocabulary, with distinct headline masks. */
+.landing-pitch.motion-ready [data-reveal]{transition:opacity .7s ease,translate .85s cubic-bezier(.22,1,.36,1);transition-delay:var(--enter-delay,0ms)}
+.landing-pitch.motion-ready [data-reveal]:not(.revealed){opacity:0;translate:0 28px}
+.landing-pitch.motion-ready [data-reveal].revealed{opacity:1;translate:none}
+.landing-pitch.motion-ready :is(h1,h2)[data-reveal]:not(.revealed){clip-path:inset(0 0 100% 0);translate:0 20px}
+.landing-pitch.motion-ready :is(h1,h2)[data-reveal].revealed{animation:pitch-headline-in .95s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--enter-delay,0ms)}
+@keyframes pitch-headline-in{from{clip-path:inset(0 0 100% 0);opacity:0;transform:translateY(22px)}to{clip-path:inset(0);opacity:1;transform:translateY(0)}}
+.landing-pitch.motion-ready .pitch-cover.revealed{animation:pitch-panel-in 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes pitch-panel-in{from{clip-path:inset(100% 0 0 0);opacity:0}to{clip-path:inset(0);opacity:1}}
+/* Cappen-inspired moving visual compositions: benefit illustrations lead into workflow. */
+.landing.landing-pitch .landing-benefits{--story-progress:0;position:relative;padding-bottom:clamp(70px,10vw,150px)}
+.landing-pitch .benefits-grid{border:0;gap:clamp(16px,3vw,44px);align-items:start}
+.landing-pitch .benefits-card{border:0;background:transparent;overflow:visible}
+.landing-pitch .benefits-art,.landing-pitch .benefits-card:nth-child(n) .benefits-art{min-height:clamp(180px,23vw,330px);border:0;background:#e5e1d8}
+.landing-pitch .benefits-card:nth-child(2) .benefits-art{background:#f96320;color:#181818}
+.landing-pitch .benefits-card:nth-child(3) .benefits-art{background:#181818;color:#f5f4f0}
+.landing-pitch .benefits-caption{padding:20px 0}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+.landing-pitch .benefits-card:nth-child(1) .benefits-art{transform:translateY(calc((.5 - var(--story-progress)) * 110px))}
+.landing-pitch .benefits-card:nth-child(2) .benefits-art{transform:translateY(calc((.5 - var(--story-progress)) * -85px))}
+.landing-pitch .benefits-card:nth-child(3) .benefits-art{transform:translateY(calc((.5 - var(--story-progress)) * 145px))}
+.landing-pitch .benefits-card:nth-child(2){margin-top:70px}
+.landing-pitch .benefits-card:nth-child(3){margin-top:20px}
+.landing-pitch .benefits-caption{margin-top:35px}
+}
+.landing.landing-pitch .landing-workflow{background:#f5f4f0;border-top:1px solid var(--pitch-rule);margin-top:0}
+.landing-pitch.motion-ready .pitch-workflow-panel{overflow:hidden}
+.landing-pitch.motion-ready .landing-workflow-visual.revealed .pitch-workflow-panel{animation:pitch-panel-in .95s cubic-bezier(.22,1,.36,1) both}
+.landing-pitch.motion-ready .footer-wordmark[data-reveal]{opacity:1;translate:none}
+@media(prefers-reduced-motion:reduce){.landing-pitch [data-reveal]{opacity:1!important;translate:none!important;clip-path:none!important;animation:none!important}.landing-pitch .pixel-scroll span{transform:scaleY(0)!important}}
