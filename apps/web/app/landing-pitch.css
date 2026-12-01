@@ -336,3 +336,49 @@
 @media(max-width:900px){.cappen-gallery{grid-template-columns:1fr 1fr}.cappen-stage{padding-block:70px}.cappen-workflow{padding-top:60px}}
 @media(max-width:540px){.cappen-gallery{grid-template-columns:1fr}.cappen-art{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){.landing-pitch .pixel-classic span{animation:none!important;transform:scaleY(1)!important}}
+
+/* Fail-open motion: no persistent hidden state for content. */
+.landing-pitch.motion-ready [data-reveal]:not(.revealed),
+.landing-pitch.motion-ready :is(h1,h2)[data-reveal]:not(.revealed){
+  opacity:1;translate:none;clip-path:none;transform:none;
+}
+.landing-pitch.motion-ready [data-reveal].revealed{animation:karsa-enter .72s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--enter-delay,0ms)}
+.landing-pitch.motion-ready :is(h1,h2)[data-reveal].revealed{animation:karsa-heading .85s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--enter-delay,0ms)}
+@keyframes karsa-enter{from{opacity:.25;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes karsa-heading{from{opacity:.35;transform:translateY(25px)}to{opacity:1;transform:none}}
+.landing-pitch.motion-ready .pixel-classic[data-reveal],.landing-pitch.motion-ready .footer-wordmark[data-reveal]{animation:none!important;opacity:1;translate:none}
+.landing-pitch.motion-ready .pixel-classic:not(.revealed) span{transform:scaleY(1)}
+.landing-pitch.motion-ready .pixel-classic.revealed span{animation:pitch-pixel-grow .65s steps(5,end) both}
+.landing-pitch.motion-ready .pitch-cover.revealed{animation:karsa-cover-enter .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes karsa-cover-enter{from{opacity:.3;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+/* Contemporary hero: editorial display text and a compact orange graphic. */
+.landing.landing-pitch .hero-modern{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch;gap:clamp(30px,5vw,90px);padding-top:clamp(40px,5vw,90px);padding-bottom:clamp(60px,7vw,120px)}
+.landing-pitch .hero-modern .landing-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding-block:32px}
+.landing-pitch .hero-modern .landing-copy h1{font-size:clamp(48px,7.4vw,120px);line-height:.98;letter-spacing:-.075em;margin-bottom:30px}
+.hero-line{display:block}
+.landing-pitch .hero-modern .landing-copy p{max-width:40ch}
+.landing-pitch .hero-modern .pitch-cover{display:flex;min-height:clamp(390px,34vw,560px);gap:22px;background:#f96320;color:#181818;padding:clamp(24px,3vw,48px)}
+.hero-cover-display{font-size:clamp(90px,15vw,220px);font-weight:800;line-height:.8;letter-spacing:-.10em;position:relative;padding-block:14px}
+.hero-cover-display>span{font-size:.45em;vertical-align:top;letter-spacing:0;margin-left:.12em}
+.hero-cover-display small{display:block;font:11px ui-monospace,monospace;letter-spacing:.06em;margin-top:24px}
+.landing-pitch .hero-modern .pitch-cover li{font-size:clamp(17px,1.7vw,28px);padding-block:12px}
+.landing-pitch.motion-ready .hero-modern h1.revealed .hero-line{animation:hero-line-in .85s cubic-bezier(.22,1,.36,1) both}
+.landing-pitch.motion-ready .hero-modern h1.revealed .hero-line:nth-child(2){animation-delay:120ms}
+@keyframes hero-line-in{from{opacity:.3;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* Gallery exits before the next composition grows from its center. */
+.workflow-corner{display:none}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+.landing-pitch .cappen-story{height:340vh}
+.landing-pitch .cappen-intro{opacity:var(--intro-opacity,1)}
+.landing-pitch .cappen-gallery{opacity:var(--gallery-opacity,0);pointer-events:none}
+.landing-pitch .cappen-tile.tile-1{transform:translateY(calc((var(--story-progress) - .45)* 350vh))}
+.landing-pitch .cappen-workflow{opacity:var(--workflow-opacity,0);transform:scale(var(--workflow-scale,.18));transform-origin:center center;pointer-events:none;position:relative;padding:clamp(24px,4vw,65px);background:#181818;color:#f5f4f0;max-height:85vh;box-sizing:border-box;align-self:center}
+.landing-pitch .cappen-workflow h2,.landing-pitch .cappen-workflow h3{color:#f5f4f0}
+.landing-pitch .cappen-workflow p{color:#c9c9c9}
+.landing-pitch .cappen-workflow li{border-color:#ffffff40}
+.landing-pitch .cappen-workflow .landing-cta{background:#f96320;color:#181818;pointer-events:none}
+.landing-pitch .cappen-story[data-phase=workflow] .cappen-workflow,.landing-pitch .cappen-story[data-phase=workflow] .cappen-workflow .landing-cta{pointer-events:auto}
+.workflow-corner{display:block;position:absolute;top:15px;right:22px;color:#f96320;font-size:34px}
+}
+@media(max-width:900px){.landing.landing-pitch .hero-modern{grid-template-columns:1fr}.landing-pitch .hero-modern .landing-copy h1{font-size:clamp(42px,10vw,88px)}.landing-pitch .hero-modern .pitch-cover{min-height:0}.hero-cover-display{font-size:clamp(90px,25vw,180px)}}
+@media(prefers-reduced-motion:reduce){.landing-pitch *, .landing-pitch *::before,.landing-pitch *::after{animation:none!important;transition:none!important}.landing-pitch .hero-line{opacity:1!important;transform:none!important}}
