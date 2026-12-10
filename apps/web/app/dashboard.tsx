@@ -20,6 +20,14 @@ const nav = [
   {label:'Penggajian', icon:ClipboardList},
   {label:'Audit log', icon:ClipboardList},
 ]
+const topBarModules = [
+  {label:'Absensi', icon:Clock3},
+  {label:'Karyawan', icon:Users},
+  {label:'Persetujuan', icon:ClipboardList},
+  {label:'Laporan', icon:Activity},
+  {label:'Penggajian', icon:ClipboardList},
+  {label:'Audit log', icon:ClipboardList},
+]
 const jakartaDay = (date:Date) => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)
 const dateLabel = (date:string) => new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric'}).format(new Date(date))
 type Audit = {id:string;actor_id:string;action:string;entity_id:string;created_at:string}
@@ -61,6 +69,7 @@ export default function Dashboard() {
   const [dark,setDark] = useState(false)
   const [notice,setNotice] = useState('')
   const [error,setError] = useState('')
+  const [tabStep,setTabStep] = useState(0)
 
   async function refresh() {
     const response = await fetch('/api/v1/workspace',{cache:'no-store'})
@@ -125,7 +134,8 @@ export default function Dashboard() {
   const requestRows = approvals.filter(item=>(page!=='Cuti & Lembur' || item.type!=='Koreksi absensi') && (status==='Semua status' || item.status===status))
 
   function go(destination:string) {
-    const change=()=>{setPage(destination);setPanel(null)}
+    const isTopBarSwitch = destination !== page
+    const change=()=>{setPage(destination);setPanel(null);if(isTopBarSwitch)setTabStep(step=>step+1)}
     if (destination!==page&&document.startViewTransition&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.startViewTransition(()=>flushSync(change))
     } else change()
@@ -233,16 +243,36 @@ export default function Dashboard() {
   }
 
   if (!snapshot) return <main><p role={loadError?'alert':'status'}>{loadError||'Memuat workspace…'}</p>{loadError&&<button className="secondary" onClick={()=>window.location.reload()}>Muat ulang</button>}</main>
-  return <div className={compact?'shell compact':'shell'} data-theme={dark?'dark':'light'}>
+  const orderedTopTabs = [
+    ...topBarModules.filter(item=>admin||['Absensi','Penggajian','Persetujuan'].includes(item.label)).slice(tabStep % Math.max(1, topBarModules.filter(item=>admin||['Absensi','Penggajian','Persetujuan'].includes(item.label)).length)),
+    ...topBarModules.filter(item=>admin||['Absensi','Penggajian','Persetujuan'].includes(item.label)).slice(0, tabStep % Math.max(1, topBarModules.filter(item=>admin||['Absensi','Penggajian','Persetujuan'].includes(item.label)).length)),
+  ]
+  return <div className={compact?'shell compact top-folder-shell':'shell top-folder-shell'} data-theme={dark?'dark':'light'}>
     {mobile && <button className="overlay" aria-label="Tutup menu" onClick={()=>setMobile(false)}/>}
     <aside id="dashboard-sidebar" className={mobile?'sidebar visible':'sidebar'}>
       <button className="brand" aria-label="KarsaHQ" onClick={()=>go(admin?'Dashboard':'Absensi')}><span className="mark"><i/><i/><i/></span><span className="brand-word">Karsa<b>HQ</b></span></button>
       <nav aria-label="Navigasi utama"><p>Menu utama</p>{nav.filter(item=>admin||['Absensi','Penggajian','Persetujuan'].includes(item.label)).map(({label,icon:Icon},index)=><div key={label}>{index===3 && <p>Operasional</p>}{index===6 && <p>Laporan & audit</p>}<button className={page===label?'nav active':'nav'} aria-current={page===label?'page':undefined} aria-label={!admin&&label==='Persetujuan'?'Pengajuan':label} title={compact?(!admin&&label==='Persetujuan'?'Pengajuan':label):undefined} onClick={()=>go(label)}><Icon size={19}/><span className="nav-label">{!admin&&label==='Persetujuan'?'Pengajuan':label}</span>{label==='Persetujuan' && pending.length>0 && <span className="count">{pending.length}</span>}</button></div>)}</nav>
       <div className="sidebar-foot"><span className="initial admin">{initials(snapshot.user)}</span><div><b>{snapshot.user}</b><small>{admin?'Admin HR':'Karyawan'}</small></div></div>
     </aside>
-    <div className="content">
-      <header className="top"><button className="icon sidebar-toggle" aria-label="Alihkan tampilan sidebar" aria-controls="dashboard-sidebar" title="Alihkan tampilan sidebar" onClick={toggleSidebar}><Menu size={21}/></button><div className="tools"><button className="icon theme-toggle" aria-label={dark?'Aktifkan mode terang':'Aktifkan mode malam'} title={dark?'Mode terang':'Mode malam'} onClick={toggleTheme}>{dark?<Sun size={20}/>:<Moon size={20}/>}</button>{admin&&<button className="search" aria-label="Cari karyawan" onClick={()=>{setQuery('');open('search')}}><Search size={16}/><span>Cari karyawan</span><kbd><Command size={11}/> K</kbd></button>}{admin&&<button className="icon bell" aria-label="Pemberitahuan" onClick={()=>open('alerts')}><Bell size={18}/>{pending.length>0 && <i/>}</button>}<button className="icon" aria-label="Keluar" title="Keluar" onClick={async()=>{const response=await fetch('/api/auth/sign-out',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(response.ok)window.location.assign('/');else setNotice('Gagal keluar. Coba lagi.')}}><LogOut size={18}/></button></div></header>
-      <main className="workspace-page" key={page}>
+    <div className="content folder-content">
+      <header className="top folder-topbar">
+        <div className="folder-head-cluster">
+          <button className="icon sidebar-toggle" aria-label="Alihkan tampilan sidebar" aria-controls="dashboard-sidebar" title="Alihkan tampilan sidebar" onClick={toggleSidebar}><Menu size={20}/></button>
+          <button className="folder-home-tab" onClick={()=>go(admin?'Dashboard':'Absensi')} aria-label="Beranda workspace">
+            <span className="mark"><i/><i/><i/></span>
+            <span className="folder-active-title">{page}</span>
+          </button>
+        </div>
+        <nav className="folder-bubble-strip" aria-label="Pintasan modul">
+          {orderedTopTabs.map(({label,icon:Icon},idx)=>{
+            const active = page===label
+            const displayLabel = !admin&&label==='Persetujuan'?'Pengajuan':label
+            return <button key={label+'-'+tabStep} type="button" className={active?'folder-bubble active':'folder-bubble'} style={{'--bubble-order':idx} as React.CSSProperties} aria-pressed={active} onClick={()=>go(label)}><Icon size={14}/><span>{displayLabel}</span></button>
+          })}
+        </nav>
+        <div className="tools"><button className="icon theme-toggle" aria-label={dark?'Aktifkan mode terang':'Aktifkan mode malam'} title={dark?'Mode terang':'Mode malam'} onClick={toggleTheme}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button>{admin&&<button className="search" aria-label="Cari karyawan" onClick={()=>{setQuery('');open('search')}}><Search size={16}/><span>Cari karyawan</span><kbd><Command size={11}/> K</kbd></button>}{admin&&<button className="icon bell" aria-label="Pemberitahuan" onClick={()=>open('alerts')}><Bell size={18}/>{pending.length>0 && <i/>}</button>}<button className="icon" aria-label="Keluar" title="Keluar" onClick={async()=>{const response=await fetch('/api/auth/sign-out',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(response.ok)window.location.assign('/');else setNotice('Gagal keluar. Coba lagi.')}}><LogOut size={18}/></button></div>
+      </header>
+      <main className="workspace-page folder-sheet" key={page+'-'+tabStep}>
         {page==='Dashboard' ? <>
           <div className="intro"><div><div className="today"><span/> {new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'full'}).format(new Date())}</div><h1>Dashboard</h1><p>Pantau kehadiran tim dan pengajuan yang perlu ditinjau.</p></div><button className="primary" onClick={()=>open('add')}><Plus size={17}/> Tambah karyawan</button></div>
           <div className="metrics">{[
