@@ -257,7 +257,6 @@ export default function Dashboard() {
     <div className="content folder-content">
       <header className="top folder-topbar">
         <div className="folder-head-cluster">
-          <button className="icon sidebar-toggle" aria-label="Alihkan tampilan sidebar" aria-controls="dashboard-sidebar" title="Alihkan tampilan sidebar" onClick={toggleSidebar}><Menu size={20}/></button>
           <button className="folder-home-tab" onClick={()=>go(admin?'Dashboard':'Absensi')} aria-label="Beranda workspace">
             <span className="mark"><i/><i/><i/></span>
             <span className="folder-active-title">{page}</span>

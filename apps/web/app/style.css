@@ -785,58 +785,59 @@ html:has(.landing-editorial){scroll-behavior:smooth}
 }
 .shell.top-folder-shell .top.folder-topbar{
   height:auto;
-  min-height:60px;
+  min-height:52px;
   background:transparent;
   border-bottom:0;
-  padding:0 0 12px;
+  padding:0;
   gap:12px;
   flex-wrap:wrap;
+  align-items:flex-end;
 }
 .folder-head-cluster{
   display:flex;
-  align-items:center;
-  gap:10px;
+  align-items:flex-end;
+  gap:0;
   min-width:0;
 }
 .folder-home-tab{
   display:inline-flex;
   align-items:center;
   gap:10px;
-  padding:10px 24px 14px 12px;
-  margin-bottom:-13px;
-  border-radius:20px 26px 0 0;
+  padding:12px 28px 14px 20px;
+  margin-bottom:-1px;
+  border-radius:24px 34px 0 0;
   background:var(--surface);
   border:1px solid var(--line);
   border-bottom:0;
-  font-size:clamp(16px,1.4vw,21px);
+  font-size:clamp(17px,1.5vw,22px);
   font-weight:750;
   letter-spacing:-.04em;
   color:var(--ink);
   position:relative;
-  z-index:2;
+  z-index:3;
 }
 .folder-home-tab::before{
   content:'';
   position:absolute;
-  left:-18px;
+  left:-20px;
   bottom:0;
-  width:18px;
-  height:18px;
+  width:20px;
+  height:20px;
   background:transparent;
-  border-bottom-right-radius:18px;
-  box-shadow:6px 6px 0 6px var(--surface);
+  border-bottom-right-radius:20px;
+  box-shadow:8px 8px 0 8px var(--surface);
   pointer-events:none;
 }
 .folder-home-tab::after{
   content:'';
   position:absolute;
-  right:-24px;
+  right:-28px;
   bottom:0;
-  width:24px;
-  height:24px;
+  width:28px;
+  height:28px;
   background:transparent;
-  border-bottom-left-radius:24px;
-  box-shadow:-8px 8px 0 8px var(--surface);
+  border-bottom-left-radius:28px;
+  box-shadow:-10px 10px 0 10px var(--surface);
   pointer-events:none;
 }
 .folder-home-tab .mark{width:26px;height:26px;border-radius:8px}
@@ -899,10 +900,11 @@ html:has(.landing-editorial){scroll-behavior:smooth}
   margin:0;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:0 22px 22px 22px;
+  border-radius:0 24px 24px 24px;
   padding:clamp(22px,2.8vw,36px);
   box-shadow:0 14px 36px #1818180a;
   animation:folder-swap-in .34s cubic-bezier(.22,1,.36,1) both;
+  z-index:1;
 }
 .folder-sheet-utility{
   display:flex;
