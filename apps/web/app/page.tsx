@@ -1,7 +1,6 @@
 import Link from 'next/link'
-import { ArrowUpRight, CalendarDays, ChartNoAxesCombined, ClipboardCheck, FolderOpen, LockKeyhole, MapPin, ScanLine, Star, UsersRound } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, ChartNoAxesCombined, ClipboardCheck, FolderOpen, LockKeyhole, MapPin, ScanLine, ShieldCheck, Star, UsersRound, Zap } from 'lucide-react'
 import Reveal from './reveal'
-import FeatureCard from './feature-card'
 import TechnologyStrip from './technology-strip'
 import LandingFaq from './landing-faq'
 import PixelEdge from './pixel-edge'
@@ -102,24 +101,59 @@ export default function Landing() {
           </div>
         </div>
       </section>
-      <section id="akses" className="landing-section landing-access">
-        <div className="access-hero" data-reveal>
-          <div><h2>Akses sesuai peran.</h2><p>Masuk dengan akun terverifikasi. Setiap pengguna melihat data yang sesuai dengan aksesnya.</p><Link className="landing-cta" href="/login">Masuk ke KarsaHQ <ArrowUpRight size={16}/></Link></div>
-          <div className="access-art" aria-hidden="true"><LockKeyhole size={75} strokeWidth={1.3}/></div>
+      <section id="akses" className="landing-section landing-access role-mosaic-section">
+        <div className="role-mosaic-head">
+          <div>
+            <span className="pitch-index">05 / ROLE-BASED ACCESS</span>
+            <h2>Akses sesuai peran.</h2>
+          </div>
+          <p>Masuk dengan akun terverifikasi. Setiap pengguna melihat data yang sesuai dengan aksesnya.</p>
+          <Link className="landing-cta role-mosaic-cta" href="/login">Masuk ke KarsaHQ <ArrowUpRight size={16}/></Link>
         </div>
-        <div className="landing-feature-grid">{[
-          ['Admin HR','Kelola profil, dokumen, dan pengajuan.'],
-          ['Karyawan','Catat absensi dan pantau pengajuan.'],
-          ['Data perusahaan','Data operasional dipisahkan berdasarkan perusahaan.']
-        ].map(([title,copy])=><FeatureCard key={title} title={title} description={copy} icon={<LockKeyhole size={24}/>}/>)}</div>
+        <div className="role-mosaic-board" aria-label="Kolase blok peran dan hak akses KarsaHQ">
+          <div className="mosaic-tile m-t1"><span>HR_01</span></div>
+          <div className="mosaic-tile m-t2"><strong>ADMIN HR</strong><small>Profil & Dokumen</small></div>
+          <div className="mosaic-tile m-t3"><LockKeyhole size={28} strokeWidth={1.6}/><span>SCOPE / TENANT</span></div>
+          <div className="mosaic-tile m-t4"><span>GPS_OK</span></div>
+          <div className="mosaic-tile m-t5"><strong>KARYAWAN</strong><small>Absensi & Pengajuan</small></div>
+          <div className="mosaic-tile m-t6"><span>RBAC</span></div>
+          <div className="mosaic-tile m-t7"><ShieldCheck size={24} strokeWidth={1.6}/><strong>PERUSAHAAN</strong><small>Data Terisolasi</small></div>
+          <div className="mosaic-tile m-t8"><span>03 / ROLES</span></div>
+          <div className="mosaic-tile m-t9"><span>AUDIT_LOG</span></div>
+          <div className="mosaic-tile m-t10"><strong>VERIFIED</strong><small>Sesi Aktif</small></div>
+          <div className="mosaic-tile m-t11"><span>APPROVAL</span></div>
+          <div className="mosaic-tile m-t12"><UsersRound size={22} strokeWidth={1.6}/><span>DIREKTORI</span></div>
+        </div>
+        <div className="role-mosaic-caption">
+          <span>権</span>
+          <small>Akses Terkendali</small>
+        </div>
       </section>
       <section id="faq" className="landing-section landing-split landing-faq">
         <div data-reveal><h2>Pertanyaan yang sering muncul.</h2></div>
         <LandingFaq questions={questions}/>
       </section>
-      <section className="landing-section landing-flow" data-reveal>
-        <div><h2>Siap merapikan<br/><em>alur kerja tim?</em></h2><p>Masuk dengan akunmu atau daftar dengan undangan dari HR.</p></div>
-        <div className="landing-actions"><Link href="/login">Masuk</Link><Link className="landing-cta" href="/register">Daftar <ArrowUpRight size={17}/></Link></div>
+      <section className="landing-section flow-editorial-section" data-reveal>
+        <div className="flow-editorial-frame">
+          <div className="flow-ed-corner top-left">✳<small>Alur Tim</small></div>
+          <div className="flow-ed-corner top-right">Masuk dengan akunmu atau daftar dengan undangan dari HR.</div>
+          <div className="flow-ed-watermark" aria-hidden="true">KarsaHQ</div>
+          <h2 className="flow-ed-title">
+            <span className="flow-ed-line-a">Siap</span>
+            <span className="flow-ed-line-b">merapikan</span>
+            <span className="flow-ed-line-c">alur kerja</span>
+            <span className="flow-ed-line-d">tim</span>
+            <span className="flow-ed-line-e">sekarang?</span>
+          </h2>
+          <Link className="flow-ed-badge" href="/register" aria-label="Daftar dan mulai alur kerja tim">
+            <span className="flow-ed-circle"><Zap size={20} strokeWidth={2.2}/></span>
+            <span className="flow-ed-link">Mulai sekarang ↗</span>
+          </Link>
+          <div className="flow-ed-footer">
+            <div><strong>Est. 2026 //</strong><span>KarsaHQ Workspace</span></div>
+            <div><Link href="/login">Masuk akun</Link></div>
+          </div>
+        </div>
       </section>
     </main>
     <footer className="landing-footer pitch-footer">
