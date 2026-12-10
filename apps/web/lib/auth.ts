@@ -1,6 +1,5 @@
 import { Pool } from '@neondatabase/serverless'
 import { betterAuth } from 'better-auth'
-import { twoFactor } from 'better-auth/plugins'
 
 const connection = {connectionString:process.env.DATABASE_URL,connectionTimeoutMillis:15000}
 export const db = new Pool({...connection,max:4})
@@ -14,18 +13,10 @@ export function makeAuth(provision = false) {
     secret: process.env.BETTER_AUTH_SECRET,
     appName: 'KarsaHQ',
     emailAndPassword: { enabled: true, disableSignUp: !provision, minPasswordLength: 12 },
-    rateLimit: { storage: 'database', window: 60, max: 40, customRules: { '/sign-in/email': {window: 60, max: 6}, '/two-factor/verify-totp': {window: 60, max: 6} } },
-    disabledPaths: ['/two-factor/disable', '/two-factor/send-otp', '/two-factor/verify-otp'],
-    plugins: [twoFactor({ issuer: 'KarsaHQ', totpOptions: {digits: 6, period: 30} })],
+    rateLimit: { storage: 'database', window: 60, max: 40, customRules: { '/sign-in/email': {window: 60, max: 6} } },
     session: {
       expiresIn: 60 * 60 * 12,
-      updateAge: 60 * 60,
-      additionalFields: {mfaVerified:{type:'boolean',defaultValue:false,input:false}}
-    },
-    databaseHooks: {
-      session: {create: {before: async (session, context) => ({
-        data:{...session,mfaVerified:context?.path==='/two-factor/verify-totp'||context?.path==='/two-factor/verify-backup-code'}
-      })}}
+      updateAge: 60 * 60
     }
   })
 }

@@ -13,7 +13,7 @@ const modules=[
   {icon:MapPin,title:'Kehadiran dengan GPS',description:'Catat jam masuk dan pulang, lalu tinjau apakah lokasi sesuai area kerja.'},
   {icon:ClipboardCheck,title:'Cuti dan lembur',description:'Tinjau pengajuan dan lihat status persetujuan setiap permintaan.'},
   {icon:ChartNoAxesCombined,title:'Analitik SDM',description:'Pantau jumlah karyawan aktif, turnover, dan kontrak yang mendekati tanggal akhir.'},
-  {icon:LockKeyhole,title:'Akses dan audit',description:'Gunakan 2FA dan tinjau catatan perubahan untuk aktivitas administratif.'}
+  {icon:LockKeyhole,title:'Akses dan audit',description:'Kelola akses berbasis peran dan tinjau catatan perubahan untuk aktivitas administratif.'}
 ]
 
 const questions=[
@@ -90,7 +90,7 @@ export default function Landing() {
       </section>
       <section id="akses" className="landing-section landing-access">
         <div className="access-hero" data-reveal>
-          <div><h2>Akses sesuai peran.</h2><p>Masuk dengan verifikasi dua langkah. Setiap pengguna melihat data yang sesuai dengan aksesnya.</p><Link className="landing-cta" href="/login">Masuk ke KarsaHQ <ArrowUpRight size={16}/></Link></div>
+          <div><h2>Akses sesuai peran.</h2><p>Masuk dengan akun terverifikasi. Setiap pengguna melihat data yang sesuai dengan aksesnya.</p><Link className="landing-cta" href="/login">Masuk ke KarsaHQ <ArrowUpRight size={16}/></Link></div>
           <div className="access-art" aria-hidden="true"><LockKeyhole size={75} strokeWidth={1.3}/></div>
         </div>
         <div className="landing-feature-grid">{[

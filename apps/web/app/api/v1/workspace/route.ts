@@ -20,7 +20,7 @@ class WorkflowError extends Error { constructor(readonly status:number,message:s
 async function workspace(request:Request, write:boolean) {
   if (write && request.headers.get('origin') !== new URL(process.env.BETTER_AUTH_URL ?? request.url).origin) return fail(403,'Origin tidak diizinkan.')
   const session = await getAuth().api.getSession({ headers:request.headers })
-  if (!session?.user.twoFactorEnabled || !session.session.mfaVerified) return fail(401,'Masuk dengan verifikasi dua langkah.')
+  if (!session?.user) return fail(401,'Silakan masuk terlebih dahulu.')
   const body = write ? actions.safeParse(await request.json().catch(()=>null)) : null
   if (body && !body.success) return fail(400,'Data tidak valid.')
   const client = await db.connect()

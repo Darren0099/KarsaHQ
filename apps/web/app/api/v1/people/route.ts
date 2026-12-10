@@ -18,7 +18,7 @@ class PeopleError extends Error {constructor(readonly status:number,message:stri
 
 async function handle(request:Request) {
   const session=await getAuth().api.getSession({headers:request.headers})
-  if(!session?.user.twoFactorEnabled||!session.session.mfaVerified) return reply({error:'Masuk dengan 2FA.'},401)
+  if(!session?.user) return reply({error:'Silakan masuk terlebih dahulu.'},401)
   const url=new URL(request.url)
   const write=request.method==='POST'
   if(write && request.headers.get('origin')!==new URL(process.env.BETTER_AUTH_URL??request.url).origin) return reply({error:'Origin tidak diizinkan.'},403)
