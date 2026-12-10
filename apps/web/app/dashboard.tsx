@@ -35,8 +35,8 @@ type Clock = {id:string;event:string;review:string;recorded_at:string;distance_m
 type Snapshot = {staff:Employee[];approvals:Request[];audit:Audit[];attendance:Clock[];company:string;role:'admin'|'employee';user:string;presence:Record<string,number>}
 const dateTimes = (date:string) => new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'}).format(new Date(date))
 const actions:Record<string,string> = {'workspace.created':'Workspace dibuat','employee.profile':'Profil karyawan diperbarui','employee.history':'Riwayat kerja ditambahkan','employee.document':'Dokumen karyawan ditambahkan','employee.download':'Dokumen karyawan diunduh','payroll.publish':'Slip gaji diterbitkan','employee.add':'Karyawan ditambahkan','request.add':'Pengajuan dibuat','request.decide':'Keputusan pengajuan dicatat','request.letter.download':'Surat pengunduran diri diunduh','attendance.record':'Absensi dicatat','office.configure':'Area kantor diubah','employee.invite':'Undangan staf dibuat','employee.invite.accepted':'Undangan staf dipakai'}
-function weekFor(offset:number,presence:Record<string,number>) {
-  const today = new Date(jakartaDay(new Date())+'T12:00:00Z')
+function weekFor(offset:number,presence:Record<string,number>,reference:Date = new Date()) {
+  const today = new Date(jakartaDay(reference)+'T12:00:00Z')
   const monday = new Date(today)
   monday.setUTCDate(today.getUTCDate()-(today.getUTCDay()+6)%7-offset*7)
   const dates = Array.from({length:7},(_,index)=>{const date=new Date(monday);date.setUTCDate(monday.getUTCDate()+index);return jakartaDay(date)})
@@ -123,8 +123,13 @@ export default function Dashboard() {
     return ()=>window.clearTimeout(timeout)
   },[notice])
 
-  const current = weekFor(week,snapshot?.presence??{})
-  const today = jakartaDay(new Date())
+  const [now,setNow] = useState(()=>new Date())
+  useEffect(()=>{
+    const timer = window.setInterval(()=>setNow(new Date()),1000)
+    return ()=>window.clearInterval(timer)
+  },[])
+  const current = weekFor(week,snapshot?.presence??{},now)
+  const today = jakartaDay(now)
   const todayPresence = snapshot?.presence[today]
   const admin = snapshot?.role==='admin'
   const pending = approvals.filter(item=>item.status==='Menunggu')
@@ -276,7 +281,7 @@ export default function Dashboard() {
           <div className="tools"><button className="icon theme-toggle" aria-label={dark?'Aktifkan mode terang':'Aktifkan mode malam'} title={dark?'Mode terang':'Mode malam'} onClick={toggleTheme}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button>{admin&&<button className="search" aria-label="Cari karyawan" onClick={()=>{setQuery('');open('search')}}><Search size={16}/><span>Cari karyawan</span><kbd><Command size={11}/> K</kbd></button>}{admin&&<button className="icon bell" aria-label="Pemberitahuan" onClick={()=>open('alerts')}><Bell size={18}/>{pending.length>0 && <i/>}</button>}<button className="icon" aria-label="Keluar" title="Keluar" onClick={async()=>{const response=await fetch('/api/auth/sign-out',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(response.ok)window.location.assign('/');else setNotice('Gagal keluar. Coba lagi.')}}><LogOut size={18}/></button></div>
         </div>
         {page==='Dashboard' ? <>
-          <div className="intro"><div><div className="today"><span/> {new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'full'}).format(new Date())}</div><h1>Dashboard</h1><p>Pantau kehadiran tim dan pengajuan yang perlu ditinjau.</p></div><button className="primary" onClick={()=>open('add')}><Plus size={17}/> Tambah karyawan</button></div>
+          <div className="intro"><div><div className="today"><span/> {new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'full'}).format(now)} · {new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now)} WIB</div><h1>Dashboard</h1><p>Pantau kehadiran tim dan pengajuan yang perlu ditinjau.</p></div><button className="primary" onClick={()=>open('add')}><Plus size={17}/> Tambah karyawan</button></div>
           <div className="metrics">{[
             {icon:Users,title:'Karyawan aktif',value:String(staff.length).padStart(2,'0'),caption:'Terdaftar di direktori',target:'Karyawan'},
             {icon:Activity,title:'Kehadiran hari ini',value:todayPresence===undefined?'—':todayPresence+'%',caption:'Berdasarkan absensi masuk',target:'Absensi'},
