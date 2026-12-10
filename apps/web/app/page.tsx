@@ -51,7 +51,7 @@ export default function Landing() {
       </header>
       <section className="landing-hero sky-hero">
         <div className="landing-copy sky-hero-copy">
-          <h1><span className="hero-line">Lebih manusia.</span><span className="hero-line">Lebih terarah.</span></h1>
+          <h1><span className="hero-line">Lebih manusia.</span><span className="hero-line"><em>Lebih terarah.</em></span></h1>
           <p>Satu ruang kerja untuk data karyawan, kehadiran GPS, pengajuan, dan keputusan HR yang lebih terarah.</p>
           <div className="landing-actions sky-hero-actions">
             <a className="sky-pill-ghost" href="#fitur">Jelajahi fitur</a>
@@ -62,7 +62,7 @@ export default function Landing() {
         <div className="sky-trust">
           <span>Operasional SDM terpadu untuk tim modern</span>
           <div className="sky-stars" aria-label="5 dari 5 bintang">
-            {Array.from({length:5},(_,i)=><Star key={i} size={13} fill="#e6ff65" color="#e6ff65"/>)}
+            {Array.from({length:5},(_,i)=><Star key={i} size={13} fill="#f36b21" color="#f36b21"/>)}
           </div>
         </div>
       </section>
