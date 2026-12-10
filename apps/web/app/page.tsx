@@ -1,11 +1,12 @@
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, CalendarDays, ChartNoAxesCombined, ClipboardCheck, FolderOpen, LockKeyhole, MapPin, ScanLine, UsersRound } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, ChartNoAxesCombined, ClipboardCheck, FolderOpen, LockKeyhole, MapPin, ScanLine, Star, UsersRound } from 'lucide-react'
 import Reveal from './reveal'
 import FeatureCard from './feature-card'
 import TechnologyStrip from './technology-strip'
 import LandingFaq from './landing-faq'
 import PixelEdge from './pixel-edge'
 import CapabilitiesList from './capabilities-list'
+import HeroFeatureMarquee from './hero-feature-marquee'
 import './landing-pitch.css'
 
 const modules=[
@@ -32,28 +33,41 @@ function Brand() {
 export default function Landing() {
   return <div className="landing landing-editorial landing-deck landing-pitch">
     <Reveal/>
-    <header id="atas" className="landing-nav">
-      <Brand/>
-      <nav aria-label="Navigasi situs"><a href="#fitur">Fitur</a><a href="#manfaat">Manfaat</a><a href="#alur">Cara kerja</a><a href="#faq">FAQ</a></nav>
-      <div className="landing-actions"><Link href="/login">Masuk</Link><Link className="landing-cta" href="/register">Daftar <ArrowUpRight size={16}/></Link></div>
-    </header>
-    <main className="landing-main">
-      <section className="landing-hero hero-modern">
-        <div className="landing-copy">
-          <span className="pitch-index">01 / PEOPLE OPERATIONS — EST. 2026</span><h1><span className="hero-line">Lebih manusia.</span><span className="hero-line"><em>Lebih terarah.</em></span></h1>
-          <p>Satu ruang kerja untuk data karyawan, kehadiran, pengajuan, dan keputusan HR yang lebih terarah.</p>
-          <div className="landing-actions"><Link className="landing-cta" href="/login">Masuk ke KarsaHQ <ArrowUpRight size={17}/></Link><a href="#fitur">Jelajahi fitur <ArrowDown size={15}/></a></div>
+    <div className="sky-stage">
+      <div className="sky-clouds" aria-hidden="true">
+        <span className="sky-cloud cloud-1" />
+        <span className="sky-cloud cloud-2" />
+        <span className="sky-cloud cloud-3" />
+        <span className="sky-cloud cloud-4" />
+        <span className="sky-cloud cloud-5" />
+      </div>
+      <header id="atas" className="landing-nav sky-nav">
+        <Brand/>
+        <nav aria-label="Navigasi situs"><a href="#fitur">Fitur</a><a href="#manfaat">Manfaat</a><a href="#alur">Cara kerja</a><a href="#faq">FAQ</a></nav>
+        <div className="landing-actions">
+          <Link className="sky-nav-login" href="/login">Masuk</Link>
+          <Link className="landing-cta sky-pill-accent" href="/register"><span>Daftar</span><span className="sky-pill-icon"><ArrowUpRight size={14}/></span></Link>
         </div>
-        <div className="pitch-cover" aria-label="Alur operasional HR">
-          <div className="pitch-cover-title"><span>THE PEOPLE SYSTEM / 01</span><ArrowUpRight size={24} strokeWidth={1.5}/></div><div className="hero-cover-display" aria-hidden="true">HR<span>↗</span><small>PEOPLE. PROCESS. PROGRESS.</small></div>
-          <ol>
-            <li><FolderOpen size={19}/> Profil karyawan</li>
-            <li><MapPin size={19}/> Kehadiran GPS</li>
-            <li><ClipboardCheck size={19}/> Persetujuan HR</li>
-            <li><ChartNoAxesCombined size={19}/> Analitik SDM <ArrowUpRight size={16}/></li>
-          </ol>
+      </header>
+      <section className="landing-hero sky-hero">
+        <div className="landing-copy sky-hero-copy">
+          <h1><span className="hero-line">Lebih manusia.</span><span className="hero-line">Lebih terarah.</span></h1>
+          <p>Satu ruang kerja untuk data karyawan, kehadiran GPS, pengajuan, dan keputusan HR yang lebih terarah.</p>
+          <div className="landing-actions sky-hero-actions">
+            <a className="sky-pill-ghost" href="#fitur">Jelajahi fitur</a>
+            <Link className="landing-cta sky-pill-accent" href="/login"><span>Masuk ke KarsaHQ</span><span className="sky-pill-icon"><ArrowUpRight size={15}/></span></Link>
+          </div>
+        </div>
+        <HeroFeatureMarquee/>
+        <div className="sky-trust">
+          <span>Operasional SDM terpadu untuk tim modern</span>
+          <div className="sky-stars" aria-label="5 dari 5 bintang">
+            {Array.from({length:5},(_,i)=><Star key={i} size={13} fill="#e6ff65" color="#e6ff65"/>)}
+          </div>
         </div>
       </section>
+    </div>
+    <main className="landing-main">
       <TechnologyStrip/>
       <section id="fitur" className="landing-section capabilities">
         <PixelEdge/>
